@@ -1,0 +1,137 @@
+*{
+box-sizing: border-box;
+font-family: "Georgia",serif;
+}
+
+body{
+margin: 0;
+height: 100vh;
+background: radial-gradient(circle at top,#222,#000);
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+}
+
+.scene{
+position: relative;
+width: 600px;
+height: 400px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+
+.envelope {
+position: relative;
+width: 75vw;
+max-width: 900px;
+
+aspect-ratio: 3 / 2; 
+    
+background: #c59a6c;
+border-radius: 14px;
+box-shadow: 0 30px 70px rgba(0,0,0,0.7);
+    
+margin: auto;
+margin-top: 10vh;
+
+overflow: hidden;
+} 
+
+.envelope-top{
+position: absolute;
+width: 100%;
+height:100%;
+background: #b68b5a;
+clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 0,0 0);
+transform-origin: top;
+transition: transform 1s;
+z-index: 3;
+
+}
+
+.letter{
+position: absolute;
+width: 90%;
+height: 80%;
+background: #fff;
+left: 5%;
+bottom: 10%;
+border-radius: 4px;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+padding: 20px;
+transform: translateY(120%);
+transition: transform 1s ease;
+z-index: 2;
+overflow-y: auto;
+
+}
+
+.seal{
+position: relative;
+bottom: -150px;
+left: 50%;
+transform: translateX(-50%);
+width: 60px;
+height: 60px;
+background: crimson;
+border-radius: 50%;
+border: none;
+font-size: 28px;
+color: white;
+cursor: pointer;
+z-index: 10;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+transition: opacity 0.6 ease, transform 0.6s ease;
+
+}
+
+.envelope.open .envelope-top{
+transform: rotateX(-100deg);
+
+}
+.envelope.open .letter{
+transform: translateY(0%);
+
+}
+
+.seal:active {
+transform: translateX(-50%) scale(0.95);
+box-shadow: 0 3px 8px rgba( 0,0,0,0.5);
+
+}
+
+.envelope.open .seal {
+opacity: 0;
+pointer-events: none;
+transform: translateX(-50%) scale(0.8);
+} 
+
+.close-btn {
+position: absolute;
+top: 10px;
+right: 10px;
+
+width: 35px;
+height: 35px;
+border-radius: 50%;
+border: none;
+background: #222;
+color: white;
+font-size: 20px;
+cursor: pointer;
+
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.5s;
+z-index: 10;
+}
+
+
+.envelope.open .close-btn {
+opacity: 1;
+pointer-events: auto;
+}
